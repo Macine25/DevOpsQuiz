@@ -48,4 +48,17 @@ public class QuizTest {
         // Le score doit maintenant être de 1
         assertEquals(1, quiz.calculerScore());
     }
+
+@Test
+    public void testAppreciation() {
+        // Au début, 0 bonne réponse sur 1 question = 0% -> "Il faut réviser..."
+        assertEquals("Il faut réviser vos classiques...", quiz.getAppreciation());
+        
+        // On répond correctement (1/1 = 100%) -> "Excellent !"
+        quiz.verifierResponse(0);
+        assertEquals("Excellent ! Vous êtes un vrai DevOps !", quiz.getAppreciation());
+    }
+
+
+
 }

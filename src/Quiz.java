@@ -43,4 +43,19 @@ public class Quiz {
         if (questions.isEmpty()) return 0;
         return ((double) score / questions.size()) * 100;
     }
+
+
+   // Nouvelle méthode pour la v1.1.0 : retourne une appréciation
+    public String getAppreciation() {
+        double pourcentage = getPourcentage();
+        if (pourcentage >= 80) {
+            return "Excellent ! Vous êtes un vrai DevOps !";
+        } else if (pourcentage >= 50) {
+            return "Bien, mais vous pouvez encore progresser.";
+        } else {
+            return "Il faut réviser vos classiques...";
+        }
+    }
+
+
 }
