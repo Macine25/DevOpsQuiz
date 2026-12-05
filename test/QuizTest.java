@@ -27,7 +27,7 @@ public class QuizTest {
     public void testBonneReponse() {
         // On simule le choix 0, ce qui devrait être correct
         boolean resultat = quiz.verifierResponse(0);
-        assertFalse(resultat, "Test casse pour la demo");
+        assertTrue(resultat, "La repense a du etre juste");
     }
 
     @Test
