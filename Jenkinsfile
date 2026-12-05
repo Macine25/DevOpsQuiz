@@ -1,12 +1,12 @@
 pipeline {
     agent any
-    
+
     triggers { pollSCM('H/2 * * * *') }
-    
+
     environment {
         JUNIT_JAR = 'lib/junit-platform-console-standalone-1.10.2.jar'
     }
-    
+
     stages {
         stage('Build') {
             steps {
@@ -14,7 +14,7 @@ pipeline {
                 sh 'javac -d build/classes $(find src -name "*.java")'
             }
         }
-        
+
         stage('Test') {
             steps {
                 sh 'mkdir -p build/test-classes'
@@ -27,18 +27,19 @@ pipeline {
                 }
             }
         }
-        
+
         stage('Docker build') {
             steps {
                 sh 'docker build -t devopsquiz:$BUILD_NUMBER -t devopsquiz:latest .'
             }
         }
-        
+
+        stage('Smoke test') {
             steps {
                 sh 'echo "4" | docker run -i --rm devopsquiz:latest | grep "Au revoir"'
             }
         }
-        
+
         stage('Deploy') {
             steps {
                 sh 'docker rm -f devopsquiz || true'
