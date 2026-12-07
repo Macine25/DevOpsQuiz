@@ -6,8 +6,13 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class ScoreManager {
+
+    private record Entree(String pseudo, int score, String date) { }
 
     private final Path fichier;
 
@@ -19,7 +24,6 @@ public class ScoreManager {
         this.fichier = Paths.get(chemin);
     }
 
-    // Enregistre pseudo;score;date. Renvoie false en cas d'erreur (sans planter).
     public boolean sauvegarder(String pseudo, int score) {
         try {
             Path dossier = fichier.toAbsolutePath().getParent();
@@ -39,7 +43,36 @@ public class ScoreManager {
         }
     }
 
-    // Retire le separateur ';' et les retours a la ligne du pseudo
+    public List<String> meilleursScores(int n) {
+        List<Entree> entrees = new ArrayList<>();
+        if (!Files.exists(fichier)) {
+            return new ArrayList<>();
+        }
+        try {
+            for (String ligne : Files.readAllLines(fichier, StandardCharsets.UTF_8)) {
+                String[] p = ligne.split(";");
+                if (p.length != 3) {
+                    continue;
+                }
+                try {
+                    entrees.add(new Entree(p[0], Integer.parseInt(p[1].trim()), p[2]));
+                } catch (NumberFormatException e) {
+                    // ligne abîmée, on l'ignore
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("[ERREUR] Lecture des scores impossible : " + e.getMessage());
+            return new ArrayList<>();
+        }
+        entrees.sort(Comparator.comparingInt(Entree::score).reversed());
+        List<String> resultat = new ArrayList<>();
+        for (int i = 0; i < Math.min(n, entrees.size()); i++) {
+            Entree e = entrees.get(i);
+            resultat.add(e.pseudo() + " - " + e.score() + "/10 - " + e.date());
+        }
+        return resultat;
+    }
+
     private String nettoyer(String pseudo) {
         if (pseudo == null || pseudo.isBlank()) {
             return "Anonyme";

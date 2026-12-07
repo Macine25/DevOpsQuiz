@@ -6,7 +6,6 @@ public class InputValidator {
     public static final List<String> CATEGORIES =
             Arrays.asList("Linux", "Git", "Jenkins", "Docker", "DevOps");
 
-    // Reponse a une question : A, B, C ou D (minuscules acceptees)
     public static boolean estReponseValide(String saisie) {
         if (saisie == null) {
             return false;
@@ -15,7 +14,6 @@ public class InputValidator {
         return s.equals("A") || s.equals("B") || s.equals("C") || s.equals("D");
     }
 
-    // Choix du menu principal : 1, 2, 3 ou 4
     public static boolean estChoixMenuValide(String saisie) {
         if (saisie == null) {
             return false;
@@ -24,7 +22,6 @@ public class InputValidator {
         return s.equals("1") || s.equals("2") || s.equals("3") || s.equals("4");
     }
 
-    // Categorie existante (sans tenir compte des majuscules)
     public static boolean estCategorieValide(String categorie) {
         if (categorie == null) {
             return false;
@@ -35,5 +32,14 @@ public class InputValidator {
             }
         }
         return false;
+    }
+
+    // le ; sert de séparateur dans le fichier des scores
+    public static boolean estPseudoValide(String pseudo) {
+        if (pseudo == null) {
+            return false;
+        }
+        String s = pseudo.trim();
+        return !s.isEmpty() && s.length() <= 20 && !s.contains(";");
     }
 }
