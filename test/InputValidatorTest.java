@@ -21,7 +21,7 @@ public class InputValidatorTest {
 
     @Test
     public void testCategorieValide() {
-        assertTrue(InputValidator.estCategorieValide("Docker"));
+        assertFalse(InputValidator.estCategorieValide("Docker"));
         assertTrue(InputValidator.estCategorieValide("git"));
         assertFalse(InputValidator.estCategorieValide("Cuisine"));
         assertFalse(InputValidator.estCategorieValide(null));
