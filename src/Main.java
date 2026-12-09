@@ -64,7 +64,7 @@ public class Main {
         System.out.println("- Vous répondez à " + NB_QUESTIONS + " questions à 4 choix (A, B, C ou D).");
         System.out.println("- Une seule réponse est correcte : 1 point par bonne réponse.");
         System.out.println("- À la fin, votre note, votre pourcentage et un message s'affichent.");
-        System.out.println("- Votre score est enregistré avec votre pseudo et la date.");
+        System.out.println("- Votre score est enregistré avec votre pseudo et la date. Bonne chance !");
     }
 
     private static void afficherScores(ScoreManager scores) {
