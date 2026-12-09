@@ -149,6 +149,7 @@ public class Main {
                 System.out.println("Pseudo invalide (1 à 20 caractères, sans ';').");
             }
         }
+        AppLogger.info("Fin de partie : pseudo=" + pseudo + ", score=" + score + "/" + questions.size());
         if (scores.sauvegarder(pseudo, score)) {
             System.out.println("Score enregistré.");
         } else {
