@@ -38,7 +38,7 @@ public class ScoreManager {
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             return true;
         } catch (IOException e) {
-            System.err.println("[ERREUR] Sauvegarde du score impossible : " + e.getMessage());
+            AppLogger.erreur("Sauvegarde du score impossible : " + e.getMessage());
             return false;
         }
     }
@@ -61,7 +61,7 @@ public class ScoreManager {
                 }
             }
         } catch (IOException e) {
-            System.err.println("[ERREUR] Lecture des scores impossible : " + e.getMessage());
+            AppLogger.erreur("Lecture des scores impossible : " + e.getMessage());
             return new ArrayList<>();
         }
         entrees.sort(Comparator.comparingInt(Entree::score).reversed());
