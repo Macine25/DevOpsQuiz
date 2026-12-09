@@ -15,6 +15,7 @@ public class Main {
         Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
         QuestionBank banque = new QuestionBank();
         ScoreManager scores = new ScoreManager();
+        AppLogger.info("Demarrage de DevOpsQuiz");
 
         while (true) {
             afficherMenu();
@@ -148,6 +149,7 @@ public class Main {
                 System.out.println("Pseudo invalide (1 à 20 caractères, sans ';').");
             }
         }
+        AppLogger.info("Fin de partie : pseudo=" + pseudo + ", score=" + score + "/" + questions.size());
         if (scores.sauvegarder(pseudo, score)) {
             System.out.println("Score enregistré.");
         } else {
