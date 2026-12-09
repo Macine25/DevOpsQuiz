@@ -15,6 +15,7 @@ public class Main {
         Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
         QuestionBank banque = new QuestionBank();
         ScoreManager scores = new ScoreManager();
+        AppLogger.info("Demarrage de DevOpsQuiz");
 
         while (true) {
             afficherMenu();
